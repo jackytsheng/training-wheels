@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Training Wheel</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="wheel-tabs-wrap">
+          <div class="wheel-tabs" id="wheelTabs" aria-label="Wheels"></div>
+          <button class="icon-action" id="addWheelBtn" type="button">+ Wheel</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="ghost" id="duplicateWheelBtn" type="button">Duplicate</button>
+          <button class="ghost danger" id="deleteWheelBtn" type="button">Delete</button>
+          <button class="ghost" id="exportBtn" type="button">Download JSON</button>
+          <label class="ghost import-label" id="importLabel" for="importInput">Import JSON</label>
+          <input id="importInput" type="file" accept=".json,application/json" hidden />
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="wheel-panel">
+          <div class="wheel-stage">
+            <div class="wheel-frame" id="wheelFrame">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <div class="wheel-graphic" id="wheelGraphic">
+                <svg id="wheelSvg" viewBox="-180 -180 360 360" role="img" aria-label="Practice wheel"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="spin-strip">
+            <button class="primary" id="spinBtn" type="button">Spin</button>
+            <div class="result-pill" id="resultPill">C</div>
+          </div>
+        </section>
+
+        <aside class="editor-panel">
+          <div class="editor-header">
+            <input
+              id="wheelNameInput"
+              class="wheel-name-input"
+              type="text"
+              name="practice-wheel-name"
+              autocomplete="new-password"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              aria-label="Wheel name"
+            />
+            <button class="ghost" id="resetWheelBtn" type="button">Reset</button>
+          </div>
+
+          <div class="item-list" id="itemList"></div>
+
+          <div class="editor-footer">
+            <button class="ghost" id="addItemBtn" type="button">Add item</button>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
